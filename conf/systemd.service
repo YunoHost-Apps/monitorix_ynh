@@ -11,7 +11,10 @@ Restart=always
 # Depending on specificities of your service/app, you may need to tweak these
 # .. but this should be a good baseline
 # Details for these options: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
-NoNewPrivileges=yes
+# For NoNewPrivileges it's set to false because in some container case it's a problem (in proxmox for instance it's a problem)
+# not all, for example on a raw unprivilegied lxc it could work because some template provide a script in
+# /etc/systemd/system-generators/lxc which will override the systemd unit parameters
+# NoNewPrivileges=yes
 PrivateTmp=yes
 # PrivateDevices=yes
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
